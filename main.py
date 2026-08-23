@@ -24,15 +24,17 @@ headers={
 }
 BUY_PRICE = 1000
 URL="https://www.amazon.de/Apple-iPhone-17e-256GB-Display/dp/B0GQVG8S7V/ref=lp_1384526031_1_2?pf_rd_p=b7b797ed-078a-4a5b-91a4-303c74775994&pf_rd_r=B48WTBXZXXJ88VMG6B3E&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1"
+# Send a request to Amazon and get the page HTML
 response=requests.get(url=URL,cookies=my_cookies, headers=headers)
 website=response.text
 soup=BeautifulSoup(website, "html.parser")
+# Find the product price on the page and convert it to a float
 price_whole = soup.find("span", class_="a-price-whole")
 price=float(price_whole.getText())
 print(price)
 title = soup.find(id="productTitle").getText()
 print(title)
-#________MAIL___________
+#MAIL alert
 
 if price<BUY_PRICE:
     message = f"{title} is on sale for {price}!"
